@@ -99,7 +99,9 @@ def main(estrito: bool = False) -> int:
 
     ARTEFATOS.mkdir(exist_ok=True)
     (ARTEFATOS / "aprovados.json").write_text(
-        json.dumps(aprovados, ensure_ascii=False), encoding="utf-8"
+        json.dumps(aprovados, ensure_ascii=False),
+        encoding="utf-8",
+        newline="\n",
     )
 
     resumo = [
@@ -119,7 +121,7 @@ def main(estrito: bool = False) -> int:
     ]
     texto = "\n".join(resumo)
 
-    Path("gate_resumo.md").write_text(texto, encoding="utf-8")
+    Path("gate_resumo.md").write_text(texto, encoding="utf-8", newline="\n")
     print(texto)
 
     if estrito and (erros or avisos):

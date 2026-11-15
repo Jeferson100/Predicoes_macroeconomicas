@@ -200,15 +200,52 @@ def avaliar(variavel: str) -> dict:
     print(pd.DataFrame(placar).T[["MAE", "RMSE", "vies", "MASE"]].round(3).to_string())
     print(f"campeao: {campeao} (MASE {resultado['mase_campeao']})")
 
-    return resultado
+    return resultado, _backtest_exportado(backtests, y.index)
+
+
+def _backtest_exportado(
+    backtests: dict[str, pd.DataFrame], indice: pd.DatetimeIndex
+) -> dict[str, list[dict]]:
+    """Converte o backtest em JSON, com a data de cada valor previsto.
+
+    Baselines preveem o periodo seguinte a origem; supervisionados preveem a
+    propria origem. Sem esse deslocamento as duas curvas ficam desalinhadas
+    em um periodo.
+    """
+    exportado: dict[str, list[dict]] = {}
+    for nome, tabela in backtests.items():
+        deslocamento = 1 if nome in baselines.BASELINES else 0
+        exportado[nome] = [
+            {
+                "data": str(indice[int(linha.origem) + deslocamento].date()),
+                "real": round(float(linha.real), 4),
+                "previsto": round(float(linha.previsto), 4),
+            }
+            for linha in tabela.itertuples()
+        ]
+    return exportado
 
 
 def main(variavel: str) -> int:
-    resultado = avaliar(variavel)
+    resultado, backtest_exportado = avaliar(variavel)
     ARTEFATOS.mkdir(exist_ok=True)
+
     destino = ARTEFATOS / f"metrics-{variavel}.json"
-    destino.write_text(json.dumps(resultado, indent=2, ensure_ascii=False), encoding="utf-8")
+    destino.write_text(
+        json.dumps(resultado, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+        newline="\n",
+    )
+
+    destino_backtest = ARTEFATOS / f"backtest-{variavel}.json"
+    destino_backtest.write_text(
+        json.dumps(backtest_exportado, ensure_ascii=False),
+        encoding="utf-8",
+        newline="\n",
+    )
+
     print(f"\nmetricas salvas em {destino}")
+    print(f"backtest salvo em {destino_backtest}")
     return 0
 
 

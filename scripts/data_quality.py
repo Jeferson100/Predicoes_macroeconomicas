@@ -68,7 +68,11 @@ def main(caminho: Path | None = None) -> int:
 
     relatorio = avaliar(pd.read_pickle(caminho))
     destino = caminho.parent / "data_quality.json"
-    destino.write_text(json.dumps(relatorio, indent=2, ensure_ascii=False), encoding="utf-8")
+    destino.write_text(
+        json.dumps(relatorio, indent=2, ensure_ascii=False),
+        encoding="utf-8",
+        newline="\n",
+    )
 
     for erro in relatorio["erros"]:
         print(f"::error::{erro}")
