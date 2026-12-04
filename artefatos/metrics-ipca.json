@@ -5,19 +5,19 @@
   "frequencia": "M",
   "ancora": "random_walk",
   "horizonte": 1,
-  "n_observacoes": 275,
-  "ultima_observacao": "2026-11-01",
+  "n_observacoes": 276,
+  "ultima_observacao": "2026-12-01",
   "ultimo_valor": 0.14,
-  "data_previsao": "2026-12-01",
-  "previsao": 0.4242,
+  "data_previsao": "2027-01-01",
+  "previsao": 0.4241,
   "intervalos": {
     "80%": [
-      -0.0132,
-      0.8615
+      -0.0133,
+      0.8614
     ],
     "95%": [
-      -0.4916,
-      1.3399
+      -0.4917,
+      1.3398
     ]
   },
   "cobertura_empirica": {
@@ -26,25 +26,25 @@
   },
   "n_avaliacao_cobertura": 24,
   "placar_mase": {
-    "random_walk": 1.2223,
-    "seasonal_naive": 1.187,
-    "media": 1.0928,
-    "drift": 1.2251,
-    "ridge": 1.0405,
-    "elasticnet": 0.9746,
-    "gradient_boosting": 1.0611
+    "random_walk": 1.2031,
+    "seasonal_naive": 1.1948,
+    "media": 1.1081,
+    "drift": 1.2061,
+    "ridge": 1.0665,
+    "elasticnet": 0.9876,
+    "gradient_boosting": 1.0498
   },
   "placar_mae": {
-    "random_walk": 0.2748,
-    "seasonal_naive": 0.2669,
-    "media": 0.2457,
-    "drift": 0.2754,
-    "ridge": 0.2339,
-    "elasticnet": 0.2191,
-    "gradient_boosting": 0.2386
+    "random_walk": 0.2704,
+    "seasonal_naive": 0.2685,
+    "media": 0.2491,
+    "drift": 0.2711,
+    "ridge": 0.2397,
+    "elasticnet": 0.222,
+    "gradient_boosting": 0.2359
   },
   "campeao": "elasticnet",
-  "mase_campeao": 0.9746,
+  "mase_campeao": 0.9876,
   "bate_random_walk": true,
   "limites_plausiveis": [
     -2.0,
